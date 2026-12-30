@@ -1,0 +1,4 @@
+# Only grant access to the active seat. Keep the dongle keyboard interfaces private.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0c45", ATTR{idProduct}=="800a", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="024f", ENV{AULA_F108_RECEIVER}="1"
+SUBSYSTEM=="hidraw", ENV{AULA_F108_RECEIVER}=="1", SUBSYSTEMS=="usb", ATTRS{bInterfaceNumber}=="03", TAG+="uaccess"

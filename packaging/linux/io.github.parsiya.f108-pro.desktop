@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=AULA Studio
+GenericName=Keyboard configuration
+GenericName[es]=Configuración de teclado
+Comment=Configure lighting, profiles and macros on the AULA F108 Pro
+Comment[es]=Configura iluminación, perfiles y macros del AULA F108 Pro
+Exec=f108-studio
+Icon=io.github.parsiya.f108-pro
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=AULA;F108;RGB;keyboard;teclado;macros;
+StartupNotify=false
