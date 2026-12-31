@@ -2,6 +2,7 @@
 # Validate only the packaged files. Use disposable XDG paths with spaces.
 set -eu
 cd "$(dirname "$0")/../.."
+version=$(cat VERSION)
 target="aula-studio-linux-$(go env GOARCH)"
 dir=$(mktemp -d)
 trap 'rm -rf -- "$dir"' EXIT
@@ -12,6 +13,7 @@ mkdir -p "$HOME/.config/f108-pro"
 printf '%s\n' "perfil de prueba" > "$HOME/.config/f108-pro/keep"
 cd "$dir/$target"
 test -s licenses/fyne.io/fyne/v2/LICENSE
+grep -Fqx "AULA Studio $version" BUILDINFO
 ./install.sh
 ./install.sh
 entry="$XDG_DATA_HOME/applications/io.github.parsiya.f108-pro.desktop"

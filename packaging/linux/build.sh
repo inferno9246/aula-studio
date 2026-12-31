@@ -20,6 +20,7 @@ install -Dm644 examples/tft-gifs/README.md "$dest/examples/tft-gifs/README.md"
 install -Dm644 internal/keylayout/key_coordinates.json "$dest/internal/keylayout/key_coordinates.json"
 install -m644 cmd/f108-desktop/assets/aula-logo.png "$dest/io.github.parsiya.f108-pro.png"
 {
+    printf 'AULA Studio %s\n' "$(cat VERSION)"
     go version
     if test -r /etc/os-release; then sed -n 's/^PRETTY_NAME=//p' /etc/os-release; fi
     go version -m "$dest/f108-studio" | tail -n +2

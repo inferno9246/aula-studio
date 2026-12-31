@@ -1,0 +1,67 @@
+name: Reportar un fallo
+description: Describe un error de instalación, detección o configuración del teclado.
+title: "[Fallo] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Este informe será público. Omite identificadores, rutas personales, macros y pulsaciones privadas. Si la escritura se interrumpe, describe cómo la recuperaste.
+  - type: input
+    id: version
+    attributes:
+      label: Versión o commit de Studio y método de instalación
+      placeholder: v0.1.0-beta.1 · paquete Debian 13
+    validations:
+      required: true
+  - type: input
+    id: modelo
+    attributes:
+      label: Modelo exacto de teclado y firmware si lo conoces
+      placeholder: AULA F108 Pro
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distribución y versión
+      placeholder: Debian 13 x86_64
+    validations:
+      required: true
+  - type: input
+    id: escritorio
+    attributes:
+      label: Escritorio y tipo de sesión
+      placeholder: GNOME en Wayland, KDE en X11 o Niri
+    validations:
+      required: true
+  - type: dropdown
+    id: conexion
+    attributes:
+      label: Conexión utilizada
+      options:
+        - Cable USB directo
+        - Receptor USB-A de 2.4 GHz
+        - Bluetooth
+        - Sin teclado o durante la instalación
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducir el fallo
+      placeholder: Indica el modo detectado, la pestaña, el botón que pulsaste y si se repite.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: ¿Qué esperabas que sucediera?
+    validations:
+      required: true
+  - type: textarea
+    id: observado
+    attributes:
+      label: ¿Qué sucedió en la aplicación y en el teclado?
+      description: Adjunta solo el mensaje de error relevante o una captura recortada si ayuda.
+    validations:
+      required: true

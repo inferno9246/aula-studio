@@ -4,15 +4,27 @@ Aplicación de escritorio comunitaria en español para el AULA F108 Pro. Funcion
 
 ## Instalar un paquete compilado
 
-Descarga el archivo de tu arquitectura y su archivo de comprobación en la misma carpeta. Este ejemplo usa **amd64** (x86_64). En una distribución con glibc anterior a la del equipo de compilación es preferible compilar el proyecto localmente. El archivo BUILDINFO identifica el entorno y las versiones de las dependencias.
+Elige el paquete **x86_64** de tu distribución en [la primera beta](https://github.com/inferno9246/aula-studio/releases/tag/v0.1.0-beta.1). Descarga también el archivo del mismo nombre que termina en `.sha256`. Guarda ambos en la misma carpeta. El paquete contiene un ejecutable y un instalador para tu usuario.
+
+| Distribución | Archivo |
+| --- | --- |
+| Arch Linux | `aula-studio-linux-amd64-arch.tar.gz` |
+| Debian 13 | `aula-studio-linux-amd64-debian13.tar.gz` |
+| Fedora 45 | `aula-studio-linux-amd64-fedora45.tar.gz` |
+
+Desde la carpeta de descarga, ejecuta este ejemplo para **Debian 13**. Ajusta `distro` a `arch` o `fedora45` según el paquete que elegiste. Si falla la comprobación SHA-256, descarga de nuevo el archivo y su suma antes de extraerlo.
 
 ```sh
-sha256sum -c aula-studio-linux-amd64.tar.gz.sha256
-tar -xzf aula-studio-linux-amd64.tar.gz
-cd aula-studio-linux-amd64
-./check.sh --runtime
+distro=debian13
+archivo="aula-studio-linux-amd64-$distro.tar.gz"
+sha256sum -c "$archivo.sha256" &&
+tar -xzf "$archivo" &&
+cd aula-studio-linux-amd64 &&
+./check.sh --runtime &&
 ./install.sh
 ```
+
+Usa una carpeta de extracción nueva para cada versión. El archivo `BUILDINFO` identifica la versión, el entorno y las dependencias. Si tu distribución o arquitectura es distinta o la versión de glibc es anterior, sigue las instrucciones para compilar desde el código fuente.
 
 Abre **AULA Studio** desde el menú de aplicaciones o ejecuta `~/.local/bin/f108-studio`. También puedes abrir el binario directamente con `./f108-studio`. Cierra Studio antes de actualizarlo. El instalador reemplaza el ejecutable, el icono y la entrada del menú del usuario. Para desinstalar, ejecuta `./install.sh --uninstall` desde el paquete. Los perfiles, efectos, copias y preferencias se conservan en `${XDG_CONFIG_HOME:-$HOME/.config}/f108-pro`.
 

@@ -1,0 +1,53 @@
+name: Prueba de compatibilidad
+description: Comparte qué funcionó con tu teclado y tu escritorio Linux.
+title: "[Compatibilidad] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Envía un informe por conexión. Puedes dejar sin probar cualquier ajuste que prefieras conservar.
+        Omite identificadores personales, números de serie, macros y texto tecleado.
+  - type: input
+    id: equipo
+    attributes:
+      label: Modelo exacto del teclado y firmware, si lo conoces
+      placeholder: AULA F108 Pro
+    validations:
+      required: true
+  - type: input
+    id: linux
+    attributes:
+      label: Distribución, versión, escritorio y sesión
+      placeholder: Fedora 45 · KDE Plasma · Wayland
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión o commit de Studio y paquete instalado
+      placeholder: v0.1.0-beta.1 · Fedora x86_64
+    validations:
+      required: true
+  - type: dropdown
+    id: conexion
+    attributes:
+      label: Conexión física
+      options:
+        - Cable USB directo
+        - Receptor USB-A de 2.4 GHz
+        - Bluetooth
+    validations:
+      required: true
+  - type: textarea
+    id: resultados
+    attributes:
+      label: ¿Qué observaste?
+      description: Escribe el resultado de cada prueba o indica «sin probar». En Bluetooth puedes informar de la batería y la detección.
+      value: |
+        Conexión que detectó Studio:
+        Escritura con Studio abierto y en la bandeja:
+        Onda central en la vista previa y en las teclas:
+        Movimiento al salir de Studio y tras encender el teclado:
+        Otras observaciones:
+    validations:
+      required: true

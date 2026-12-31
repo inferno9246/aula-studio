@@ -1,0 +1,18 @@
+name: Proponer una mejora
+description: Cuéntanos qué te gustaría poder hacer en Studio.
+title: "[Mejora] "
+body:
+  - type: textarea
+    id: situacion
+    attributes:
+      label: ¿Qué intentas hacer y qué dificultad encuentras?
+      description: Indica el modo de conexión y el escritorio si afectan al caso.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: ¿Qué cambio propones y cómo sabrías que funciona?
+      placeholder: Describe una situación concreta y el resultado que te gustaría obtener.
+    validations:
+      required: true

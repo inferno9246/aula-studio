@@ -6,6 +6,24 @@ Configura tu **AULA F108 Pro** desde el escritorio de Linux. Studio detecta la c
 
 ![Onda central multicolor en la vista del teclado](docs/studio/lighting.png)
 
+## Probar la primera beta
+
+[**Descargar v0.1.0-beta.1 para Linux x86_64**](https://github.com/inferno9246/aula-studio/releases/tag/v0.1.0-beta.1) · [Reportar un fallo](https://github.com/inferno9246/aula-studio/issues/new?template=fallo.yml) · [Proponer una mejora](https://github.com/inferno9246/aula-studio/issues/new?template=mejora.yml)
+
+Buscamos personas con un **AULA F108 Pro** para comprobar cómo se comporta en distintos escritorios de Linux. Si tienes cinco minutos, prueba por cable o con el receptor de 2.4 GHz.
+
+1. Escribe en un editor de texto con Studio abierto y con la ventana en la bandeja.
+2. En **Iluminación**, compara la vista previa de **Onda central** con el movimiento de las teclas. Pulsa **Aplicar al teclado** solo si quieres cambiar el efecto actual.
+3. Sal de Studio desde la bandeja y observa si continúa la animación. Si pruebas con el receptor, comprueba también qué pasa al apagar y encender el teclado.
+
+[**Compartir mi prueba de compatibilidad**](https://github.com/inferno9246/aula-studio/issues/new?template=compatibilidad.yml) · [Cómo contribuir con código o documentación](CONTRIBUTING.md)
+
+### Antes de probar
+
+Anota tu iluminación actual. La primera ronda se centra en escritura e iluminación. Evita sustituir macros o cargar un GIF si te falta el original. Por cable puedes respaldar las macros. La carga de pantalla reemplaza la animación anterior y la recuperación directa desde el teclado sigue pendiente.
+
+Para los efectos reactivos puedes probar las pulsaciones en el mapa. La lectura del teclado en segundo plano es opcional. Los informes de GitHub son públicos. Omite el contenido de tus macros, las pulsaciones y los identificadores personales.
+
 ## Qué puedes hacer
 
 - **Iluminación.** Elige un efecto del teclado, pinta teclas individuales o explora 34 plantillas. El modo Onda central se verificó en 2.4 GHz con Studio cerrado y tras apagar y encender el teclado.
@@ -45,10 +63,12 @@ Abre **AULA Studio** desde el menú de aplicaciones. Si Linux detecta el teclado
 
 ```sh
 go test ./... -skip '^TestHW'
+go vet ./...
+packaging/linux/build.sh
 packaging/linux/smoke.sh
 ```
 
-Las pruebas automáticas usan dispositivos simulados. La segunda orden comprueba el instalador en un directorio temporal después de compilar el paquete. Las pruebas físicas requieren activación explícita y pueden cambiar ajustes del teclado.
+Las pruebas automáticas usan dispositivos simulados. La última orden comprueba el instalador en un perfil temporal. Las pruebas físicas requieren activación explícita y pueden cambiar ajustes del teclado. Consulta la [guía para contribuir](CONTRIBUTING.md).
 
 ## Origen y créditos
 
