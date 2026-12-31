@@ -66,6 +66,7 @@ func TestDisplaySendsValidatedGIFOnlyAfterWiredConfirmation(t *testing.T) {
 	}
 	window := app.NewWindow("Pantalla")
 	studio := newLightingStudio(ctx, window, keys, device)
+	waitForUI := queueStudioUpdates(t, studio)
 	window.SetContent(studio.content())
 	window.Resize(fyne.NewSize(1180, 690))
 	var tabs *container.AppTabs
@@ -108,12 +109,9 @@ func TestDisplaySendsValidatedGIFOnlyAfterWiredConfirmation(t *testing.T) {
 		t.Fatal("the GIF file wasn't selected")
 	}
 	test.Tap(open)
-	deadline := time.Now().Add(time.Second)
-	for next.Disabled() {
-		if time.Now().After(deadline) {
-			t.Fatal("GIF frames did not load")
-		}
-		time.Sleep(10 * time.Millisecond)
+	waitForUI()
+	if next.Disabled() {
+		t.Fatal("GIF frames did not load")
 	}
 	if upload.Disabled() {
 		t.Fatal("loaded GIF should be ready over cable")
@@ -166,10 +164,7 @@ func TestDisplaySendsValidatedGIFOnlyAfterWiredConfirmation(t *testing.T) {
 	case <-time.After(time.Second):
 		t.Fatal("confirmed GIF was not sent")
 	}
-	deadline = time.Now().Add(time.Second)
-	for studio.busy && time.Now().Before(deadline) {
-		time.Sleep(10 * time.Millisecond)
-	}
+	waitForUI()
 	var backup savedLCDAnimation
 	original, err := os.ReadFile(file.Name())
 	if err != nil {
@@ -183,10 +178,7 @@ func TestDisplaySendsValidatedGIFOnlyAfterWiredConfirmation(t *testing.T) {
 	}
 	// The original path no longer exists. Reopen the confirmed local backup.
 	test.Tap(findButton(window.Content(), "Abrir última carga"))
-	deadline = time.Now().Add(time.Second)
-	for next.Disabled() && time.Now().Before(deadline) {
-		time.Sleep(10 * time.Millisecond)
-	}
+	waitForUI()
 	if next.Disabled() || findButton(window.Content(), "Exportar GIF guardado…").Disabled() {
 		t.Fatal("the saved GIF cannot be reopened or exported")
 	}
@@ -198,7 +190,7 @@ func TestDisplaySendsValidatedGIFOnlyAfterWiredConfirmation(t *testing.T) {
 		t.Fatal("archive export dialog is disabled")
 	}
 	test.Tap(export)
-	deadline = time.Now().Add(time.Second)
+	deadline := time.Now().Add(time.Second)
 	var exported []byte
 	for time.Now().Before(deadline) {
 		exported, err = os.ReadFile(file.Name())

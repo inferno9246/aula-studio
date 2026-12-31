@@ -89,6 +89,7 @@ func checkCenterWave(t *testing.T, connection aula.Connections) {
 	w := app.NewWindow("Centro")
 	dev := autoTestDevice{customTestDevice: customTestDevice{recordedLighting: recordedLighting{ctx: ctx}}, native: make(chan aula.LightingConfig, 1)}
 	s := newLightingStudio(ctx, w, keys, dev)
+	waitForUI := queueStudioUpdates(t, s)
 	w.SetContent(s.content())
 	w.Resize(fyne.NewSize(1220, 760))
 	s.connected = connection
@@ -147,9 +148,7 @@ func checkCenterWave(t *testing.T, connection aula.Connections) {
 	case <-time.After(time.Second):
 		t.Fatal("no native command")
 	}
-	for deadline := time.Now().Add(time.Second); s.busy && time.Now().Before(deadline); {
-		time.Sleep(time.Millisecond)
-	}
+	waitForUI()
 	if s.busy || s.custom != nil || s.effectConfig() != expected {
 		t.Fatal("incorrect inspector state or stream left running")
 	}

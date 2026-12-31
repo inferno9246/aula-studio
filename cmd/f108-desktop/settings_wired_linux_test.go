@@ -40,6 +40,7 @@ func TestWiredSettingsReadThenApply(t *testing.T) {
 	device := settingsTestDevice{recordedLighting: recordedLighting{ctx: ctx}, original: aula.FunctionSettings{Sleep: 1, Response: 2, BlockAltTab: true}, writes: make(chan [2]aula.FunctionSettings, 1)}
 	window := app.NewWindow("Dispositivo")
 	studio := newLightingStudio(ctx, window, keys, device)
+	waitForUI := queueStudioUpdates(t, studio)
 	window.SetContent(studio.content())
 	window.Resize(fyne.NewSize(1180, 760))
 	for _, object := range test.LaidOutObjects(window.Content()) {
@@ -79,10 +80,7 @@ func TestWiredSettingsReadThenApply(t *testing.T) {
 		t.Fatal("USB settings must be read before writing")
 	}
 	test.Tap(read)
-	deadline := time.Now().Add(time.Second)
-	for apply.Disabled() && time.Now().Before(deadline) {
-		time.Sleep(time.Millisecond * 10)
-	}
+	waitForUI()
 	if apply.Disabled() || response.SelectedIndex() != 1 || !block.Checked {
 		t.Fatal("current USB settings not displayed")
 	}
@@ -103,4 +101,5 @@ func TestWiredSettingsReadThenApply(t *testing.T) {
 	case <-time.After(time.Second):
 		t.Fatal("writing settings did not reach the device")
 	}
+	waitForUI()
 }

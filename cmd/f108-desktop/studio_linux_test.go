@@ -13,6 +13,36 @@ import (
 	"github.com/inferno9246/aula-studio/pkg/aula"
 )
 
+// Fyne's headless driver executes fyne.Do on the caller's goroutine. Queue
+// device callbacks so that only the test goroutine ever touches the widgets.
+// Receiving a mock USB write alone does not mean the UI has finished updating.
+func queueStudioUpdates(t *testing.T, s *lightingStudio) func() {
+	t.Helper()
+	updates := make(chan func(), 16)
+	s.postUI = func(fn func()) {
+		select {
+		case updates <- fn:
+		case <-s.ctx.Done():
+		}
+	}
+	return func() {
+		t.Helper()
+		timeout := time.NewTimer(5 * time.Second)
+		defer timeout.Stop()
+		for {
+			select {
+			case update := <-updates:
+				update()
+				if !s.busy {
+					return
+				}
+			case <-timeout.C:
+				t.Fatal("timed out waiting for the UI callback")
+			}
+		}
+	}
+}
+
 type recordedLighting struct {
 	linuxKeyboard
 	ctx    context.Context

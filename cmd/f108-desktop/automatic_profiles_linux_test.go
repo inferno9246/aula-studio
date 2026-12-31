@@ -71,6 +71,7 @@ func TestAutomaticFortniteReceiverFallsBackToStaticAndRestoresOnce(t *testing.T)
 	device := autoTestDevice{customTestDevice: customTestDevice{recordedLighting: recordedLighting{ctx: ctx}, stream: make(chan []aula.KeyColor, 1), static: make(chan recordedWrite, 4)}, native: make(chan aula.LightingConfig, 4)}
 	w := app.NewWindow("Auto")
 	s := newLightingStudio(ctx, w, keys, device)
+	waitForUI := queueStudioUpdates(t, s)
 	w.SetContent(s.content())
 	s.connected = aula.Connections{Wireless: true}
 	s.updateConnection()
@@ -96,10 +97,7 @@ func TestAutomaticFortniteReceiverFallsBackToStaticAndRestoresOnce(t *testing.T)
 	case <-time.After(time.Second):
 		t.Fatal("profile did not apply")
 	}
-	deadline := time.Now().Add(time.Second)
-	for s.busy && time.Now().Before(deadline) {
-		time.Sleep(10 * time.Millisecond)
-	}
+	waitForUI()
 	s.pollAutomaticProfiles(now.Add(2 * time.Second))
 	select {
 	case <-device.static:
@@ -117,10 +115,7 @@ func TestAutomaticFortniteReceiverFallsBackToStaticAndRestoresOnce(t *testing.T)
 	case <-time.After(time.Second):
 		t.Fatal("manual lighting not restored")
 	}
-	deadline = time.Now().Add(time.Second)
-	for s.busy && time.Now().Before(deadline) {
-		time.Sleep(10 * time.Millisecond)
-	}
+	waitForUI()
 	s.pollAutomaticProfiles(now.Add(5 * time.Second))
 	select {
 	case <-device.native:

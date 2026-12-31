@@ -29,6 +29,7 @@ const (
 )
 
 type lightingStudio struct {
+	postUI             func(func())
 	speedSlider        *widget.Slider
 	syncNativeControls func(aula.LightingConfig)
 	hideToTray         func()
@@ -585,7 +586,11 @@ func (s *lightingStudio) onUI(update func()) {
 	if s.ctx.Err() != nil {
 		return
 	}
-	fyne.Do(func() {
+	post := s.postUI
+	if post == nil {
+		post = fyne.Do
+	}
+	post(func() {
 		if s.ctx.Err() == nil {
 			update()
 		}

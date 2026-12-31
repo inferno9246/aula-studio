@@ -130,6 +130,7 @@ func TestEffectLibraryIsVisibleAndAppliesFromLighting(t *testing.T) {
 	device := customTestDevice{recordedLighting: recordedLighting{ctx: ctx}, stream: make(chan []aula.KeyColor, 1), static: make(chan recordedWrite, 1)}
 	w := app.NewWindow("Biblioteca")
 	s := newLightingStudio(ctx, w, keys, device)
+	waitForUI := queueStudioUpdates(t, s)
 	w.SetContent(s.content())
 	w.Resize(fyne.NewSize(1180, 760))
 	s.connected = aula.Connections{Wireless: true}
@@ -179,6 +180,7 @@ func TestEffectLibraryIsVisibleAndAppliesFromLighting(t *testing.T) {
 	case <-time.After(time.Second):
 		t.Fatal("no library RGB write")
 	}
+	waitForUI()
 	if tabs.Selected().Text != "Iluminación" {
 		t.Fatal("library unexpectedly navigated away")
 	}

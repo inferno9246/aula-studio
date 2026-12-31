@@ -60,6 +60,7 @@ func TestCreateSaveReplayAndManualProfile(t *testing.T) {
 	device := customTestDevice{recordedLighting: recordedLighting{ctx: ctx}, stream: make(chan []aula.KeyColor, 1), static: make(chan recordedWrite, 1), bands: make(chan byte, 1)}
 	window := application.NewWindow("AULA")
 	studio := newLightingStudio(ctx, window, keys, device)
+	waitForUI := queueStudioUpdates(t, studio)
 	window.SetContent(studio.content())
 	window.Resize(fyne.NewSize(1180, 740))
 	var tabs *container.AppTabs
@@ -131,11 +132,7 @@ func TestCreateSaveReplayAndManualProfile(t *testing.T) {
 	case <-time.After(time.Second):
 		t.Fatal("stream did not stop")
 	}
-	// Allow the Fyne callback to finish after the worker exits.
-	deadline := time.Now().Add(time.Second)
-	for studio.busy && time.Now().Before(deadline) {
-		time.Sleep(10 * time.Millisecond)
-	}
+	waitForUI()
 	test.Tap(findButton("Crear perfil de este efecto"))
 	if tabs.Selected().Text != "Perfiles" || findEntry("Nombre del perfil").Text != "FPS Azul" {
 		t.Fatal("effect was not copied into a profile draft")
@@ -170,10 +167,7 @@ func TestCreateSaveReplayAndManualProfile(t *testing.T) {
 	case <-time.After(time.Second):
 		t.Fatal("wireless profile snapshot not sent")
 	}
-	deadline = time.Now().Add(time.Second)
-	for studio.busy && time.Now().Before(deadline) {
-		time.Sleep(10 * time.Millisecond)
-	}
+	waitForUI()
 	if studio.busy {
 		t.Fatal("wireless profile save did not finish")
 	}
@@ -213,6 +207,7 @@ func TestCreateSaveReplayAndManualProfile(t *testing.T) {
 	case <-time.After(time.Second):
 		t.Fatal("wireless band playback did not stop")
 	}
+	waitForUI()
 }
 
 func TestProfileMacroReferencesResolveReorderedLibrary(t *testing.T) {

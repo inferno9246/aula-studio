@@ -190,6 +190,7 @@ func TestDeleteAssignmentResetsOnlyTheSelectedLayerAndKey(t *testing.T) {
 	}
 	window := app.NewWindow("Teclas")
 	studio := newLightingStudio(ctx, window, keys, device)
+	waitForUI := queueStudioUpdates(t, studio)
 	window.SetContent(studio.content())
 	window.Resize(fyne.NewSize(1180, 690))
 	studio.connected = aula.Connections{Wireless: true}
@@ -228,21 +229,12 @@ func TestDeleteAssignmentResetsOnlyTheSelectedLayerAndKey(t *testing.T) {
 	case <-time.After(time.Second):
 		t.Fatal("the selected assignment was not reset")
 	}
-	deadline := time.Now().Add(time.Second)
-	for {
-		var latest savedRemaps
-		if err := loadLocal(remapFile, &latest); err != nil {
-			t.Fatal(err)
-		}
-		if _, ok := latest.Normal["116"]; !ok {
-			if latest.Normal["37"] != "b" || latest.FN["116"] != "c" {
-				t.Fatalf("reset changed other assignments: %+v", latest)
-			}
-			break
-		}
-		if time.Now().After(deadline) {
-			t.Fatal("the reset was not reflected in the stored assignments")
-		}
-		time.Sleep(10 * time.Millisecond)
+	waitForUI()
+	var latest savedRemaps
+	if err := loadLocal(remapFile, &latest); err != nil {
+		t.Fatal(err)
+	}
+	if _, exists := latest.Normal["116"]; exists || latest.Normal["37"] != "b" || latest.FN["116"] != "c" {
+		t.Fatalf("incorrect assignments after reset: %+v", latest)
 	}
 }
